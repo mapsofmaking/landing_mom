@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maps of Making</title>
+<meta name="claude:search" content="Landing page for Maps of Making, a map and app library for fab labs, makerspaces and hackerspaces. Visitors can put a space on the map, create a pod, create a network, and browse a searchable library of apps in three groups: edition, collaborative and federation. Cobalt sea, paper land and red dots on a hand-made zine look. Similar to a product home page with an app store or catalogue.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and the apps to run them together. Each place keeps its own data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#top">maps of making</a>
+  <nav aria-label="Main">
+    <a href="#start">Get started</a>
+    <a href="#how">How it works</a>
+    <a href="#apps">Apps</a>
+    <a href="#networks">Networks</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="https://mapsofmaking.org/">Open the map</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Map of Europe with a dot for each fab lab, makerspace and hackerspace on Maps of Making">
+    <path id="land"/><path id="listed"/><path id="own"/>
+  </svg>
+  <div class="say">
+    <h1>Work together without limiting your freedom</h1>
+    <p>Maps of Making is a map of fab labs, makerspaces and hackerspaces, and a library of apps to run them together. Each place keeps its own data and decides what to share.</p>
+    <p class="acts"><a class="btn red" href="https://home.mapsofmaking.org/">Put your space on the map</a> <a class="btn" href="#apps">Find an app</a></p>
+  </div>
+  <p class="key"><span><i class="r"></i>A place from an existing list</span><span><i class="k"></i>A place that keeps its own file</span></p>
+</section>
+
+<section class="start" id="start">
+  <div class="lead">
+    <h2>Put your space on the map</h2>
+    <p>For fab labs, makerspaces, hackerspaces, repair cafés and open workshops. A name and a town are enough to start.</p>
+    <ol>
+      <li><b>Describe your space.</b> Nothing is public yet.</li>
+      <li><b>Check your card.</b> You see what a visitor will see.</li>
+      <li><b>Publish.</b> Your file goes in your pod, or on your own website.</li>
+    </ol>
+    <p><a class="btn" href="https://home.mapsofmaking.org/">Register my space</a></p>
+    <p class="note">More than 3,200 places are already listed, so yours may be there. <a href="https://mapsofmaking.org/">Find it on the map</a> and choose “Register this space” to take it over.</p>
+  </div>
+  <div class="ways">
+    <article>
+      <h3>Create my pod</h3>
+      <p>A pod is your locker on the web. Your files live there, and an app gets in only when you say yes. It is free, up to 50 MB.</p>
+      <a class="btn" href="https://backoffice.mapsofmaking.org/?start=signup">Create a pod</a>
+    </article>
+    <article>
+      <h3>Create my network</h3>
+      <p>Describe your network, then we set up its member space with you. Your members ask to join, and you say yes or no.</p>
+      <a class="btn" href="https://home.mapsofmaking.org/">Register a network</a>
+    </article>
+    <article>
+      <h3>Find an app</h3>
+      <p>See what you can use today, what is being tested and what comes next.</p>
+      <a class="btn" href="#apps">Browse the library</a>
+    </article>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>Write it once. Everyone reads it from you.</h2>
+  <div class="cols">
+    <div>
+      <p>Today, new opening hours mean updating every directory that lists you. Nobody has time for that, so the lists go stale and visitors find a closed door.</p>
+      <p>We do it backwards. You keep one small file about your space. The map comes back to read it, and other maps, calendars and apps can read the same file.</p>
+    </div>
+    <svg id="flow" viewBox="0 0 432 300" role="img" aria-label="One file in your pod is read by the map, by your network’s directory, by a shared calendar and by your website"></svg>
+  </div>
+  <dl>
+    <div><dt>Own</dt><dd>Your data sits in your pod or on your website, not in ours.</dd></div>
+    <div><dt>Share</dt><dd>You decide what is public, what your network sees and what stays private.</dd></div>
+    <div><dt>Reuse</dt><dd>Type a machine or an event once. Every app you allow can use it.</dd></div>
+    <div><dt>Leave</dt><dd>It is your file. Move it or delete it whenever you want.</dd></div>
+  </dl>
+</section>
+
+<section class="apps" id="apps">
+  <div class="top">
+    <h2>The app library</h2>
+    <p>Apps come in three kinds, depending on whose data they work with. Whenever one asks you to sign in, you use the same pod.</p>
+    <form id="filters" role="search">
+      <label>Search <input id="app-search" type="search" placeholder="booking, machines, events" autocomplete="off"></label>
+      <label>Made for <select id="app-for"><option value="">Everyone</option><option value="person">A person</option><option value="space">A space</option><option value="network">A network</option></select></label>
+      <label>Status <select id="app-status"><option value="">All</option><option value="live">Live</option><option value="testing">In testing</option><option value="progress">In progress</option><option value="planned">Planned</option><option value="idea">Idea</option></select></label>
+      <p id="count" aria-live="polite"></p>
+    </form>
+  </div>
+  <div id="kinds"></div>
+  <noscript><p class="top">The library needs JavaScript to show its list.</p></noscript>
+</section>
+
+<section class="build" id="build">
+  <div>
+    <h2>Help build the library</h2>
+    <p>Most of these apps are still to be made. Tell us which one your space needs first, or build it.</p>
+  </div>
+  <ul>
+    <li><h3>Suggest an app</h3><p>Say what your space does by hand today, and who else has the same problem.</p><a class="btn" href="https://github.com/mapsofmaking/maps_of_making/issues/new">Write a suggestion on GitHub</a></li>
+    <li><h3>Build an app</h3><p>You work on what the app does. The Solid kit takes care of signing in and saving safely to a pod.</p><a class="btn" href="https://github.com/nicolasdb/solid-kit-core">See the Solid kit</a></li>
+    <li><h3>Get it certified</h3><p>Solid Forge will check the security and quality of each app before it joins the library. This is planned, not open yet.</p></li>
+  </ul>
+</section>
+
+<section class="networks" id="networks">
+  <div>
+    <h2>For networks: public with your friends, private for the rest of the world</h2>
+    <p>Fab lab networks, library networks and local federations set their own goals. We take care of the means of communication: who belongs, what is shared, and in which format.</p>
+    <p><a class="btn red" href="https://home.mapsofmaking.org/">Register a network</a></p>
+  </div>
+  <ol>
+    <li><b>Describe your network</b> in Home: its name and the area it serves.</li>
+    <li><b>Set up the member space</b> in Back-Office. We do this step with you.</li>
+    <li><b>Invite your members.</b> You get a message to copy, and you send it yourself.</li>
+    <li><b>Say yes or no.</b> A space asks and you accept, so both sides agree. Your member list stays private.</li>
+    <li><b>Choose your apps.</b> A shared calendar, machine finder and training passport are planned next.</li>
+  </ol>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Who owns our data?</summary><p>You do. Your file is in your pod or on your own website. The map keeps a copy of what you made public so that it can show it, and reads your file again regularly.</p></details>
+    <details><summary>What does it cost?</summary><p>Creating a pod and joining the map are free. A free pod holds up to 50 MB. If you need more, we will look at it with you.</p></details>
+    <details><summary>Do I need a pod to be on the map?</summary><p>No. You can publish the same file on your own website. A pod is simpler if you don’t want to host anything, and you need one for the other apps.</p></details>
+    <details><summary>My network already has a map. Why this one?</summary><p>Keep it. The idea is that both maps can read the same files, so your members don’t update two places. You can also save a view of our map and put it on your website.</p></details>
+    <details><summary>We already use Nextcloud, Dolibarr or Fabman.</summary><p>Keep those too. We don’t rebuild file storage, chat or bookkeeping. The library is for what links several places together, and connectors to Dolibarr, Fabman and Fab-Manager are planned.</p></details>
+    <details><summary>Can we leave?</summary><p>Yes, whenever you want. Take your file with you or delete it.</p></details>
+    <details><summary>My space is listed and I never asked.</summary><p>It comes from an existing public list, and its card says which one. Register it to take it over, or <a href="https://github.com/mapsofmaking/maps_of_making/issues/new">ask us on GitHub</a> to correct or remove it.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <p class="logo">maps of making</p>
+    <p>The goal is to help people work together without limiting their freedom.</p>
+    <p>Solid Forge makes the shared tools behind the apps, and will certify them.</p>
+  </div>
+  <ul>
+    <li><a href="https://mapsofmaking.org/">The map</a></li>
+    <li><a href="https://home.mapsofmaking.org/">Home</a></li>
+    <li><a href="https://backoffice.mapsofmaking.org/">Back-Office</a></li>
+    <li><a href="https://github.com/mapsofmaking">Code on GitHub</a></li>
+    <li><a href="https://solidproject.org/">About Solid</a></li>
+  </ul>
+</footer>
+<script src="map-data.js"></script>
+<script src="apps.js"></script>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
