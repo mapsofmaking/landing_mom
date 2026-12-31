@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,23 +39,13 @@
 </section>
 
 <section class="start" id="start">
-  <div class="lead">
+  <div>
     <h2>Put your space on the map</h2>
     <p>For fab labs, makerspaces, hackerspaces, repair cafés and open workshops. A name and a town are enough to start. We turn them into a file that you keep, and you see your card before anything is public.</p>
+  </div>
+  <div>
     <p><a class="btn" href="https://home.mapsofmaking.org/">Register my space</a></p>
     <p class="note">More than 3,200 places are already listed, so yours may be there. <a href="https://mapsofmaking.org/">Find it on the map</a> and choose “Register this space” to take it over.</p>
-  </div>
-  <div class="ways">
-    <article>
-      <h3>Create my pod</h3>
-      <p>Your locker on the web. Your files live there, and an app gets in only when you say yes. Free, up to 50 MB.</p>
-      <a class="btn" href="https://backoffice.mapsofmaking.org/?start=signup">Create a pod</a>
-    </article>
-    <article>
-      <h3>Create my network</h3>
-      <p>Public with your friends, private for the rest of the world. Describe your network, then we set up its member space with you. Spaces ask to join, and you say yes or no.</p>
-      <a class="btn" href="https://home.mapsofmaking.org/">Register a network</a>
-    </article>
   </div>
 </section>
 
@@ -64,13 +54,14 @@
   <div class="steps">
     <article>
       <h3>You join the map. We create a file.</h3>
-      <p>The file describes your space. It belongs to you, and stays in your pod or on your own website.</p>
+      <p>The file describes your space. It belongs to you, and stays on your own website or in your pod, a free locker for your files on the web.</p>
       <div class="mini"><b>Your space</b><span>Name and address</span><span>Opening hours</span><span>What people can do there</span></div>
     </article>
     <article>
       <h3>Any network can make its own map from it.</h3>
       <p>A city, a country or a federation filters the big map and shows its members on its own website. You have nothing more to fill in.</p>
       <svg id="netmap" viewBox="760 330 400 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The big map with only the members of an example network highlighted"></svg>
+      <div class="act"><a class="btn" href="https://home.mapsofmaking.org/">Create my network</a><p>Describe your network, then we set up its member space with you. Spaces ask to join, and you say yes or no.</p></div>
     </article>
   </div>
   <h3 class="further">It goes further: reuse your own data too.</h3>
@@ -157,10 +148,10 @@
   </ul>
   <p class="end">The goal of Maps of Making is to help people work together without limiting their freedom. Solid Forge makes the shared tools behind the apps, and will certify them.</p>
 </footer>
-<script src="map-data.js?v=7"></script>
-<script src="apps.js?v=7"></script>
-<script src="machine.js?v=7"></script>
-<script src="site.js?v=7"></script>
+<script src="map-data.js?v=8"></script>
+<script src="apps.js?v=8"></script>
+<script src="machine.js?v=8"></script>
+<script src="site.js?v=8"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
