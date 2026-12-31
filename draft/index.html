@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Maps of Making</title>
-<meta name="claude:search" content="Draft landing page for Maps of Making. An interactive example shows one laser cutter record reused by a map, an inventory, booking, new members, maintenance and Open Hardware Manager. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
+<meta name="claude:search" content="Draft landing page for Maps of Making. An interactive example shows one laser cutter file reused by a map, an inventory, booking, new members, maintenance and Open Hardware Manager. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
 <meta name="robots" content="noindex">
@@ -15,8 +15,8 @@
 <header>
   <a class="logo" href="#top">maps of making</a>
   <nav aria-label="Main">
-    <a href="#once">One record</a>
-    <a href="#start">Get started</a>
+    <a href="#start">Join</a>
+    <a href="#once">Do things once</a>
     <a href="#apps">Apps</a>
     <a href="#questions">Questions</a>
     <a href="team.html">Team</a>
@@ -37,35 +37,6 @@
   <p class="key"><span><i class="r"></i>A place from an existing list</span><span><i class="k"></i>A place that keeps its own file</span></p>
 </section>
 
-<section class="once" id="once">
-  <div class="intro">
-    <h2>Document a machine once. Use it everywhere.</h2>
-    <p>Your booking tool, your website and your maintenance list all need to know the same laser cutter. Here you write it down once, in your own pod. Each app you allow reads that same record and shows it its own way.</p>
-  </div>
-  <div class="demo">
-    <div class="record" id="record" aria-label="The record of one machine"></div>
-    <div class="uses">
-      <p class="ask" id="ask">Choose what you want to do with it</p>
-      <div class="pick" id="pick" role="group" aria-labelledby="ask"></div>
-      <div class="view" id="view" aria-live="polite"></div>
-    </div>
-  </div>
-  <p class="truth">This laser cutter is an example. The inventory app that writes the record is in testing, and the map is live. Linking the two comes next, then the views marked as planned.</p>
-</section>
-
-<section class="need" id="need">
-  <div>
-    <h2>See a need? Add a new view.</h2>
-    <p>Nobody has to wait for one company to make every tool. Whoever spots a need can add an app, and the spaces that use it have nothing to type again: their data is already there.</p>
-    <p class="acts"><a class="btn red" href="mailto:jason@vulca.eu?subject=An%20app%20we%20need&body=What%20we%20do%20by%20hand%20today%3A%0A%0AWho%20else%20has%20this%20problem%3A%0A">Describe your need</a> <a class="btn" href="https://github.com/nicolasdb/solid-kit-core">Build it with the Solid kit</a></p>
-  </div>
-  <div class="bricks" role="img" aria-label="Your app stands on four shared bricks: sign-in, safe saving, common formats and your data in your pod">
-    <div class="yours">Your app<span>what it does and how it looks</span></div>
-    <div>Sign-in</div><div>Safe saving</div><div>Common formats</div>
-    <div class="base">The data, in each person’s pod</div>
-  </div>
-</section>
-
 <section class="start" id="start">
   <div class="lead">
     <h2>Put your space on the map</h2>
@@ -84,6 +55,35 @@
       <p>Public with your friends, private for the rest of the world. Describe your network, then we set up its member space with you. Spaces ask to join, and you say yes or no.</p>
       <a class="btn" href="https://home.mapsofmaking.org/">Register a network</a>
     </article>
+  </div>
+</section>
+
+<section class="once" id="once">
+  <div class="intro">
+    <h2>Do things once</h2>
+    <p>Take one machine. You document it one time, in one file. Then many tools refer to that same file: the map, your bookings, your maintenance plan. Nobody ever enters the data again, and when you correct the file, every tool follows.</p>
+  </div>
+  <div class="demo">
+    <div class="record" id="record" aria-label="The file of one machine"></div>
+    <div class="uses">
+      <p class="ask" id="ask">Choose what you want to do with it</p>
+      <div class="pick" id="pick" role="group" aria-labelledby="ask"></div>
+      <div class="view" id="view" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="truth">This laser cutter is an example. The inventory app that writes the file is in testing, and the map is live. Linking the two comes next, then the views marked as planned.</p>
+</section>
+
+<section class="need" id="need">
+  <div>
+    <h2>See a need? Add a new view.</h2>
+    <p>Nobody has to wait for one company to make every tool. Whoever spots a need can add an app, and the spaces that use it have nothing to type again: their data is already there.</p>
+    <p class="acts"><a class="btn red" href="mailto:jason@vulca.eu?subject=An%20app%20we%20need&body=What%20we%20do%20by%20hand%20today%3A%0A%0AWho%20else%20has%20this%20problem%3A%0A">Describe your need</a> <a class="btn" href="https://github.com/nicolasdb/solid-kit-core">Build it with the Solid kit</a></p>
+  </div>
+  <div class="bricks" role="img" aria-label="Your app stands on four shared bricks: sign-in, safe saving, common formats and your data in your pod">
+    <div class="yours">Your app<span>what it does and how it looks</span></div>
+    <div>Sign-in</div><div>Safe saving</div><div>Common formats</div>
+    <div class="base">The data, in each person’s pod</div>
   </div>
 </section>
 

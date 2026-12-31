@@ -37,7 +37,7 @@
       art: `<p><a href="#need">See how a new app gets made</a></p>` }
   ];
   const el = (id) => document.getElementById(id);
-  el("record").innerHTML = `<p class="hand">My machine</p><dl>${record.map(([k, l, t]) => `<div data-f="${k}"><dt>${l}</dt><dd>${k === "photo" ? laser : t}</dd></div>`).join("")}</dl><p class="where">Kept in your pod</p>`;
+  el("record").innerHTML = `<p class="hand">One file</p><dl>${record.map(([k, l, t]) => `<div data-f="${k}"><dt>${l}</dt><dd>${k === "photo" ? laser : t}</dd></div>`).join("")}</dl><p class="where">Documented one time, kept in your pod</p>`;
   el("pick").innerHTML = uses.map((x) => `<button type="button" id="use-${x.id}" data-use="${x.id}">${x.label}</button>`).join("");
   const show = (id) => {
     const x = uses.find((y) => y.id === id);
@@ -45,7 +45,7 @@
     for (const f of el("record").querySelectorAll("[data-f]")) f.classList.toggle("on", x.reads.includes(f.dataset.f));
     el("view").className = `view ${id}`;
     el("view").innerHTML = `<h3>${x.app}${x.status ? ` <span class="tag ${{ Live: "live", "In testing": "testing", "In progress": "progress", Planned: "planned" }[x.status]}">${x.status}</span>` : ""}</h3><p>${x.why}</p><div class="screen">${x.art}</div>` +
-      (x.reads.length ? `<p class="reads">Reads ${x.reads.length} lines of your record. You type nothing again.</p>` : "");
+      (x.reads.length ? `<p class="reads">Reads ${x.reads.length} lines of the same file. No data re-entry.</p>` : "");
   };
   el("pick").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.use); });
   show("map");
