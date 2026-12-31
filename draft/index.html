@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,18 +74,14 @@
     </article>
   </div>
   <h3 class="further">It goes further: reuse your own data too.</h3>
-  <p class="lede">Say you document your machines the same way, one file each. Here are the apps that could use them.</p>
+  <p class="lede">Say you document your machines the same way, one file each. Pick what you want to do, and see the app that uses the file.</p>
   <div class="pod-box">
     <p class="hand">Your pod</p>
     <div class="files" id="files"></div>
   </div>
   <p class="ask" id="ask">What do you want to do with it?</p>
-  <div class="pick" id="wishes" role="group" aria-labelledby="ask"></div>
   <div class="demo">
-    <div>
-      <div class="graph" id="graph"></div>
-      <p class="legend"><span class="s1">Exists today</span><span class="s2">Planned</span></p>
-    </div>
+    <div class="graph" id="graph" role="group" aria-labelledby="ask"></div>
     <div class="view" id="view" aria-live="polite"></div>
   </div>
   <p class="truth">Example machines. We are still building the links between the apps.</p>
@@ -161,10 +157,10 @@
   </ul>
   <p class="end">The goal of Maps of Making is to help people work together without limiting their freedom. Solid Forge makes the shared tools behind the apps, and will certify them.</p>
 </footer>
-<script src="map-data.js"></script>
-<script src="apps.js"></script>
-<script src="machine.js"></script>
-<script src="site.js"></script>
+<script src="map-data.js?v=7"></script>
+<script src="apps.js?v=7"></script>
+<script src="machine.js?v=7"></script>
+<script src="site.js?v=7"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // "How it works": files in a pod, and the apps that use them.
 //   machines: the example files.   apps: each names the lines of the file it uses ("reads").
-//   wishes:   the buttons. Each one points to one or two apps in the graph.
+//   wishes:   the goals around the pod. Each one opens the card of its first app, which links to the second one if there is one.
 {
   const lines = [["name", "Machine"], ["photo", "Photo"], ["size", "Work area"], ["materials", "Materials"], ["place", "Where"], ["training", "Training"], ["state", "Condition"], ["service", "Last service"]];
   const machines = {
@@ -42,7 +42,6 @@
       art: () => `<p><a class="btn" href="#need">See how a new app gets made</a></p>` }
   };
   const wishes = [["Be found", "map", "finder"], ["Know what I have", "inventory"], ["Take bookings", "booking", "netbooking"], ["Welcome new members", "training", "access"], ["Look after it", "maintenance", "docs"], ["Join a supply chain", "ohm"], ["Something else", "yours"]];
-  const sides = [["map", "finder", "inventory", "booking", "netbooking"], ["training", "access", "maintenance", "docs", "ohm"]];
   const labels = { live: "Live", testing: "In testing", progress: "In progress", planned: "Planned", idea: "Idea" };
   const el = (id) => document.getElementById(id);
   const inLibrary = (id) => MOM_APPS.find((a) => a.name === apps[id].name);
@@ -50,28 +49,27 @@
 
   el("files").innerHTML = Object.entries(machines).map(([id, m]) => `<article class="file" data-file="${id}"><h3><button type="button" id="file-${id}">${m.name}</button></h3>` +
     `<dl>${lines.map(([k, l]) => `<div data-f="${k}"><dt>${l}</dt><dd>${m[k]}</dd></div>`).join("")}</dl></article>`).join("");
-  el("wishes").innerHTML = wishes.map(([label, first], i) => `<button type="button" id="wish-${first}" data-wish="${i}">${label}</button>`).join("");
-  const node = (id) => { const s = inLibrary(id)?.status; return `<button type="button" id="node-${id}" class="node ${s || "own"}" data-app="${id}">${apps[id].name}</button>`; };
-  el("graph").innerHTML = `<svg id="links" aria-hidden="true"></svg><div class="side">${sides[0].map(node).join("")}</div>` +
+  const goal = ([label, first], i) => `<button type="button" id="wish-${first}" class="node" data-wish="${i}">${label}</button>`;
+  const goals = wishes.map(goal);
+  el("graph").innerHTML = `<svg id="links" aria-hidden="true"></svg><div class="side">${goals.slice(0, 3).join("")}</div>` +
     `<div class="hub-pod"><p>Your pod</p>${Object.entries(machines).map(([id, m]) => `<button type="button" class="leaf" id="leaf-${id}" data-file="${id}">${m.name}</button>`).join("")}</div>` +
-    `<div class="side">${sides[1].map(node).join("")}</div>${node("yours")}<button type="button" id="more" class="more"></button>`;
+    `<div class="side">${goals.slice(3, 6).join("")}</div>${goals[6]}`;
 
-  // Lines go from the chosen file to every app. They are drawn again whenever the layout changes.
+  // Lines go from the chosen file to every goal. They are drawn again whenever the layout changes.
+  const isLit = (w) => w.indexOf(app, 1) > 0;
   const draw = () => {
-    const g = el("graph").getBoundingClientRect(), f = el(`leaf-${machine}`).getBoundingClientRect(), lit = litApps();
-    const path = (id) => {
-      const n = el(`node-${id}`).getBoundingClientRect(), fy = f.top + f.height / 2 - g.top, ny = n.top + n.height / 2 - g.top;
+    const g = el("graph").getBoundingClientRect(), f = el(`leaf-${machine}`).getBoundingClientRect();
+    const path = (w) => {
+      const n = el(`wish-${w[1]}`).getBoundingClientRect(), fy = f.top + f.height / 2 - g.top, ny = n.top + n.height / 2 - g.top;
       if (n.left < f.right && n.right > f.left) { const x = f.left + f.width / 2 - g.left; return `M${x} ${f.bottom - g.top}V${n.top - g.top}`; }
       const left = n.right <= f.left, a = (left ? f.left : f.right) - g.left, b = (left ? n.right : n.left) - g.left, c = (a + b) / 2;
       return `M${a} ${fy}C${c} ${fy} ${c} ${ny} ${b} ${ny}`;
     };
-    const ids = Object.keys(apps).filter((id) => el(`node-${id}`).offsetParent).sort((a, b) => lit.includes(a) - lit.includes(b));
-    el("links").innerHTML = ids.map((id) => `<path class="${lit.includes(id) ? "lit" : ""}" d="${path(id)}"/>`).join("");
+    el("links").innerHTML = [...wishes].sort((a, b) => isLit(a) - isLit(b)).map((w) => `<path class="${isLit(w) ? "lit" : ""}" d="${path(w)}"/>`).join("");
   };
-  const litApps = () => wishes.find((w) => w.includes(app, 1)).slice(1);
 
   const show = () => {
-    const m = machines[machine], other = machines[machine === "laser" ? "printer" : "laser"], a = apps[app], lib = inLibrary(app), lit = litApps();
+    const m = machines[machine], other = machines[machine === "laser" ? "printer" : "laser"], a = apps[app], lib = inLibrary(app), also = wishes.find(isLit).slice(1).find((id) => id !== app);
     for (const c of document.querySelectorAll("#files .file")) {
       const mine = c.dataset.file === machine;
       c.classList.toggle("chosen", mine);
@@ -79,22 +77,13 @@
       for (const l of c.querySelectorAll("[data-f]")) l.classList.toggle("on", mine && a.reads.includes(l.dataset.f));
     }
     for (const b of document.querySelectorAll("#graph .leaf")) b.setAttribute("aria-pressed", String(b.dataset.file === machine));
-    for (const b of el("wishes").children) b.setAttribute("aria-pressed", String(wishes[b.dataset.wish].includes(app, 1)));
-    for (const b of document.querySelectorAll("#graph .node")) { b.classList.toggle("lit", lit.includes(b.dataset.app)); b.setAttribute("aria-pressed", String(b.dataset.app === app)); }
+    for (const b of document.querySelectorAll("#graph .node")) b.setAttribute("aria-pressed", String(isLit(wishes[b.dataset.wish])));
     el("ask").textContent = `What do you want to do with your ${machine === "laser" ? "laser cutter" : "3D printer"}?`;
     el("view").className = `view ${app}`;
     el("view").innerHTML = `<h3>${a.name}${lib ? ` <span class="tag">${labels[lib.status]}</span>` : ""}</h3><p>${a.why(m)}</p><div class="screen">${a.art(m, other)}</div>` +
-      (lib ? `<p class="go">${lib.link ? `<a href="${lib.link}">${lib.linkText}</a>` : ""}<a href="#apps" data-find="${lib.name}">See it in the library</a></p>` : "");
-    more();
+      (lib ? `<p class="go">${lib.link ? `<a href="${lib.link}">${lib.linkText}</a>` : ""}<a href="#apps" data-find="${lib.name}">See it in the library</a></p>${also ? `<p class="also">Also for this: <button type="button" data-app="${also}">${apps[also].name}</button></p>` : ""}` : "");
     draw();
   };
-  // On a phone the graph shows only the apps that fit the wish. This button opens the full list.
-  const more = () => {
-    const all = el("graph").classList.contains("all");
-    el("more").textContent = all ? "Show fewer apps" : `Show ${Object.keys(apps).length - litApps().length} more apps`;
-    el("more").setAttribute("aria-expanded", String(all));
-  };
-  el("more").addEventListener("click", () => { el("graph").classList.toggle("all"); more(); draw(); });
   el("once").addEventListener("click", (e) => {
     const t = e.target.closest("[data-find],[data-wish],[data-app],[data-file]");
     if (!t) return;
@@ -103,8 +92,8 @@
     if (t.dataset.app) app = t.dataset.app;
     if (t.dataset.file) machine = t.dataset.file;
     show();
-    // On a narrow screen the app's view sits below the graph: bring it into sight.
-    if (t.dataset.app && matchMedia("(max-width:1080px)").matches) el("view").scrollIntoView({ block: "nearest" });
+    // On a narrow screen the app's view sits below the goals: bring it into sight.
+    if (t.dataset.wish && matchMedia("(max-width:1080px)").matches) el("view").scrollIntoView({ block: "nearest" });
   });
   // The example network: the same places as the big map, with a few of them picked out.
   const dots = MOM_MAP.listed.match(/M[^M]+/g);

@@ -87,7 +87,6 @@ details p{margin:0 0 18px}
 #netmap .land{fill:var(--paper);stroke:var(--ink);stroke-width:.7}#netmap .rest{stroke:#c9c0ac;stroke-width:4}#netmap .members{stroke:var(--red);stroke-width:9}
 .further{font:700 clamp(32px,3.6vw,46px)/1.05 Caveat,cursive;text-wrap:balance}
 .lede{font-size:19px;margin:10px 0 0}
-.more{display:none}
 .pod-box{border:1.5px solid var(--ink);background:var(--yellow);box-shadow:7px 7px 0 var(--ink);padding:16px 20px 22px;margin:24px 0 30px}
 .hand{font:700 34px/1 Caveat,cursive;margin:0 0 12px}
 .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -101,25 +100,20 @@ details p{margin:0 0 18px}
 .file dt{font-size:14.5px;color:var(--muted)}.file .on dt{color:var(--ink)}.file dd{margin:0;font-weight:600;font-size:16px}
 .file svg{width:52px;display:block;fill:none;stroke:var(--ink);stroke-width:4}.file .hot{stroke:var(--red-ink)}
 .ask{font-size:22px;font-weight:600;margin-bottom:12px}
-.pick{display:flex;flex-wrap:wrap;gap:10px}
-.pick button{font:600 16px/1.2 "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);min-height:44px;padding:8px 14px;cursor:pointer}
-.pick button:hover{background:var(--paper-2)}
-.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .demo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin:30px 0 24px;align-items:start}
 .graph{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);column-gap:clamp(34px,5vw,74px);row-gap:16px;align-items:center}
 #links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #links path{fill:none;stroke:#a89f8c;stroke-width:1.5}#links .lit{stroke:var(--red-ink);stroke-width:4}
-.side{display:grid;gap:14px}
+.side{display:grid;gap:26px}
 .node,.leaf{position:relative;font:600 16px/1.2 "Inter Tight",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);min-height:50px;padding:7px 10px;cursor:pointer;width:100%}
-.node.planned,.node.own{border-style:dashed;background:var(--paper)}
-.node.own{grid-column:2;}
+.graph>.node{grid-column:2;border-style:dashed}
 .node:hover{background:var(--yellow)}
-.node.lit{border:2.5px solid var(--red-ink)}
 .node[aria-pressed=true]{background:var(--red-ink);color:#fff;border-style:solid}
 .hub-pod{position:relative;background:var(--yellow);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 9px 11px;display:grid;gap:9px}
 .hub-pod p{font:700 26px/1 Caveat,cursive;margin:0;text-align:center}
 .leaf{min-height:46px;padding:6px 4px;font-size:15px}.leaf[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.legend{display:flex;gap:22px;font-size:15px;margin:18px 0 0}.legend span:before{content:"";display:inline-block;width:20px;height:13px;border:1.5px solid var(--ink);background:#fff;margin-right:8px;vertical-align:-1px}.legend .s2:before{border-style:dashed;background:none}
+.also{font-size:16px}.also button{font:600 16px "Inter Tight",sans-serif;color:inherit;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.view .also{margin:4px 0 0}
 .go{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}.go a{padding:6px 0}
 .view{min-height:382px;padding:24px clamp(18px,2.4vw,32px);background:var(--blue);color:#fff}
 .view h3{font-size:24px}.view>p{margin:8px 0 18px}
@@ -193,11 +187,10 @@ footer ul{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}footer li
   .pod-box{padding:14px 12px 16px}.files{grid-template-columns:minmax(0,1fr);gap:12px}.file:not(.chosen) dl{display:none}.file:not(.chosen) h3 button{border:0}.file dl>div:not(.on){display:none}
   .steps{grid-template-columns:minmax(0,1fr);gap:30px}.steps h3{font-size:21px}.steps p{font-size:17px;margin-bottom:14px}.mini,#netmap{height:140px}
   .file dl{gap:0}.file dl>div{padding:3px 8px}
-  .graph{grid-template-columns:104px minmax(0,1fr);column-gap:46px;row-gap:9px}.side{grid-column:2;gap:9px}.hub-pod{grid-column:1;grid-row:1/5;align-self:center}.hub-pod .leaf[aria-pressed=false]{display:none}
-  .graph:not(.all) .node:not(.lit){display:none}.graph:not(.all) .side:not(:has(.lit)){display:none}.graph:not(.all)+.legend{display:none}
-  .more{display:block;grid-column:2;font:600 15px/1.2 "Inter Tight",sans-serif;color:var(--ink);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}.node.own{grid-column:2}
+  .graph{grid-template-columns:104px minmax(0,1fr);column-gap:46px;row-gap:9px}.side{grid-column:2;gap:9px}.hub-pod{grid-column:1;grid-row:1/5;align-self:center}
+  
   .node{min-height:44px}.leaf{font-size:14px}
-  .pick{gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gut));padding:4px var(--gut);scrollbar-width:none}.pick button{flex:none}.demo{margin-top:18px}.pick button{padding:8px 11px}.ask{font-size:20px}
+  .demo{margin-top:18px}.ask{font-size:20px}
   .kind ul{grid-template-columns:minmax(0,1fr)}
   .kind summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px 14px;padding:18px var(--gut)}.kind summary svg{display:none}.short{grid-column:1;margin:0}.turn{grid-column:2}
   label:first-child{flex-basis:100%;max-width:none}label:not(:first-child){flex:1 1 130px}#count{flex-basis:100%;margin:0}
