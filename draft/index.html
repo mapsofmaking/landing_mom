@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Maps of Making</title>
-<meta name="claude:search" content="Draft landing page for Maps of Making. An interactive example shows one laser cutter file reused by a map, an inventory, booking, new members, maintenance and Open Hardware Manager. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
+<meta name="claude:search" content="Draft landing page for Maps of Making. An interactive example shows two machine files in a pod, linked in a graph to the ten apps that can use them. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
 <meta name="robots" content="noindex">
@@ -16,7 +16,7 @@
   <a class="logo" href="#top">maps of making</a>
   <nav aria-label="Main">
     <a href="#start">Join</a>
-    <a href="#once">Do things once</a>
+    <a href="#once">How it works</a>
     <a href="#apps">Apps</a>
     <a href="#questions">Questions</a>
     <a href="team.html">Team</a>
@@ -60,18 +60,23 @@
 
 <section class="once" id="once">
   <div class="intro">
-    <h2>Do things once</h2>
-    <p>Take one machine. You document it one time, in one file. Then many tools refer to that same file: the map, your bookings, your maintenance plan. Nobody ever enters the data again, and when you correct the file, every tool follows.</p>
+    <h2>Document it in your pod. Use it in any app.</h2>
+    <p>You describe a machine one time, in a file. The file stays in your pod, your own place on the web, and any app you allow can use what it says. Try it with these two machines.</p>
   </div>
+  <div class="pod-box">
+    <p class="hand">Your pod</p>
+    <div class="files" id="files"></div>
+  </div>
+  <p class="ask" id="ask">What do you want to do with it?</p>
+  <div class="pick" id="wishes" role="group" aria-labelledby="ask"></div>
   <div class="demo">
-    <div class="record" id="record" aria-label="The file of one machine"></div>
-    <div class="uses">
-      <p class="ask" id="ask">Choose what you want to do with it</p>
-      <div class="pick" id="pick" role="group" aria-labelledby="ask"></div>
-      <div class="view" id="view" aria-live="polite"></div>
+    <div>
+      <div class="graph" id="graph"></div>
+      <p class="legend"><span class="s1">Exists today</span><span class="s2">Planned</span></p>
     </div>
+    <div class="view" id="view" aria-live="polite"></div>
   </div>
-  <p class="truth">This laser cutter is an example. The inventory app that writes the file is in testing, and the map is live. Linking the two comes next, then the views marked as planned.</p>
+  <p class="truth">These two machines are examples. The inventory app that writes such files is in testing, and the map is live. Linking the two comes next, then the planned apps.</p>
 </section>
 
 <section class="need" id="need">
