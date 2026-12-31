@@ -54,7 +54,7 @@
   const node = (id) => { const s = inLibrary(id)?.status; return `<button type="button" id="node-${id}" class="node ${s || "own"}" data-app="${id}">${apps[id].name}</button>`; };
   el("graph").innerHTML = `<svg id="links" aria-hidden="true"></svg><div class="side">${sides[0].map(node).join("")}</div>` +
     `<div class="hub-pod"><p>Your pod</p>${Object.entries(machines).map(([id, m]) => `<button type="button" class="leaf" id="leaf-${id}" data-file="${id}">${m.name}</button>`).join("")}</div>` +
-    `<div class="side">${sides[1].map(node).join("")}</div>${node("yours")}`;
+    `<div class="side">${sides[1].map(node).join("")}</div>${node("yours")}<button type="button" id="more" class="more"></button>`;
 
   // Lines go from the chosen file to every app. They are drawn again whenever the layout changes.
   const draw = () => {
@@ -65,7 +65,7 @@
       const left = n.right <= f.left, a = (left ? f.left : f.right) - g.left, b = (left ? n.right : n.left) - g.left, c = (a + b) / 2;
       return `M${a} ${fy}C${c} ${fy} ${c} ${ny} ${b} ${ny}`;
     };
-    const ids = Object.keys(apps).sort((a, b) => lit.includes(a) - lit.includes(b));
+    const ids = Object.keys(apps).filter((id) => el(`node-${id}`).offsetParent).sort((a, b) => lit.includes(a) - lit.includes(b));
     el("links").innerHTML = ids.map((id) => `<path class="${lit.includes(id) ? "lit" : ""}" d="${path(id)}"/>`).join("");
   };
   const litApps = () => wishes.find((w) => w.includes(app, 1)).slice(1);
@@ -84,9 +84,17 @@
     el("ask").textContent = `What do you want to do with your ${machine === "laser" ? "laser cutter" : "3D printer"}?`;
     el("view").className = `view ${app}`;
     el("view").innerHTML = `<h3>${a.name}${lib ? ` <span class="tag">${labels[lib.status]}</span>` : ""}</h3><p>${a.why(m)}</p><div class="screen">${a.art(m, other)}</div>` +
-      (lib ? `<p class="reads">Uses ${a.reads.length} lines of the file. No data re-entry.</p><p class="go">${lib.link ? `<a href="${lib.link}">${lib.linkText}</a>` : ""}<a href="#apps" data-find="${lib.name}">See it in the library</a></p>` : "");
+      (lib ? `<p class="go">${lib.link ? `<a href="${lib.link}">${lib.linkText}</a>` : ""}<a href="#apps" data-find="${lib.name}">See it in the library</a></p>` : "");
+    more();
     draw();
   };
+  // On a phone the graph shows only the apps that fit the wish. This button opens the full list.
+  const more = () => {
+    const all = el("graph").classList.contains("all");
+    el("more").textContent = all ? "Show fewer apps" : `Show ${Object.keys(apps).length - litApps().length} more apps`;
+    el("more").setAttribute("aria-expanded", String(all));
+  };
+  el("more").addEventListener("click", () => { el("graph").classList.toggle("all"); more(); draw(); });
   el("once").addEventListener("click", (e) => {
     const t = e.target.closest("[data-find],[data-wish],[data-app],[data-file]");
     if (!t) return;
@@ -98,6 +106,10 @@
     // On a narrow screen the app's view sits below the graph: bring it into sight.
     if (t.dataset.app && matchMedia("(max-width:1080px)").matches) el("view").scrollIntoView({ block: "nearest" });
   });
+  // The example network: the same places as the big map, with a few of them picked out.
+  const dots = MOM_MAP.listed.match(/M[^M]+/g);
+  el("netmap").innerHTML = `<path class="land" d="${MOM_MAP.land}"/><path class="rest" d="${dots.join("")}"/><path class="members" d="${dots.filter((_, i) => i % 9 === 0).join("")}"/>`;
+
   show();
   new ResizeObserver(draw).observe(el("graph"));
   document.fonts?.ready.then(draw);
