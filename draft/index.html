@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maps of Making</title>
+<meta name="claude:search" content="Draft landing page for Maps of Making. An interactive example shows one laser cutter record reused by a map, an inventory, booking, new members, maintenance and Open Hardware Manager. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="draft">Draft for review. <a href="../">See the current page</a></p>
+<header>
+  <a class="logo" href="#top">maps of making</a>
+  <nav aria-label="Main">
+    <a href="#once">One record</a>
+    <a href="#start">Get started</a>
+    <a href="#apps">Apps</a>
+    <a href="#questions">Questions</a>
+    <a href="team.html">Team</a>
+  </nav>
+  <a class="btn small" href="https://mapsofmaking.org/">Open the map</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Map of Europe with a dot for each fab lab, makerspace and hackerspace on Maps of Making">
+    <path id="land"/><path id="listed"/><path id="own"/>
+  </svg>
+  <div class="say">
+    <h1>Work together without limiting your freedom</h1>
+    <p>Maps of Making is a map of fab labs, makerspaces and hackerspaces, and a library of apps that share the same data. Describe your space and your machines once, then use that everywhere you choose.</p>
+    <p class="acts"><a class="btn red" href="https://home.mapsofmaking.org/">Put your space on the map</a> <a class="btn" href="#apps">Find an app</a></p>
+  </div>
+  <p class="key"><span><i class="r"></i>A place from an existing list</span><span><i class="k"></i>A place that keeps its own file</span></p>
+</section>
+
+<section class="once" id="once">
+  <div class="intro">
+    <h2>Document a machine once. Use it everywhere.</h2>
+    <p>Your booking tool, your website and your maintenance list all need to know the same laser cutter. Here you write it down once, in your own pod. Each app you allow reads that same record and shows it its own way.</p>
+  </div>
+  <div class="demo">
+    <div class="record" id="record" aria-label="The record of one machine"></div>
+    <div class="uses">
+      <p class="ask" id="ask">Choose what you want to do with it</p>
+      <div class="pick" id="pick" role="group" aria-labelledby="ask"></div>
+      <div class="view" id="view" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="truth">This laser cutter is an example. The inventory app that writes the record is in testing, and the map is live. Linking the two comes next, then the views marked as planned.</p>
+</section>
+
+<section class="need" id="need">
+  <div>
+    <h2>See a need? Add a new view.</h2>
+    <p>Nobody has to wait for one company to make every tool. Whoever spots a need can add an app, and the spaces that use it have nothing to type again: their data is already there.</p>
+    <p class="acts"><a class="btn red" href="mailto:jason@vulca.eu?subject=An%20app%20we%20need&body=What%20we%20do%20by%20hand%20today%3A%0A%0AWho%20else%20has%20this%20problem%3A%0A">Describe your need</a> <a class="btn" href="https://github.com/nicolasdb/solid-kit-core">Build it with the Solid kit</a></p>
+  </div>
+  <div class="bricks" role="img" aria-label="Your app stands on four shared bricks: sign-in, safe saving, common formats and your data in your pod">
+    <div class="yours">Your app<span>what it does and how it looks</span></div>
+    <div>Sign-in</div><div>Safe saving</div><div>Common formats</div>
+    <div class="base">The data, in each person’s pod</div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="lead">
+    <h2>Put your space on the map</h2>
+    <p>For fab labs, makerspaces, hackerspaces, repair cafés and open workshops. A name and a town are enough to start, and you see your card before anything is public.</p>
+    <p><a class="btn" href="https://home.mapsofmaking.org/">Register my space</a></p>
+    <p class="note">More than 3,200 places are already listed, so yours may be there. <a href="https://mapsofmaking.org/">Find it on the map</a> and choose “Register this space” to take it over.</p>
+  </div>
+  <div class="ways">
+    <article>
+      <h3>Create my pod</h3>
+      <p>Your locker on the web. Your files live there, and an app gets in only when you say yes. Free, up to 50 MB.</p>
+      <a class="btn" href="https://backoffice.mapsofmaking.org/?start=signup">Create a pod</a>
+    </article>
+    <article>
+      <h3>Create my network</h3>
+      <p>Public with your friends, private for the rest of the world. Describe your network, then we set up its member space with you. Spaces ask to join, and you say yes or no.</p>
+      <a class="btn" href="https://home.mapsofmaking.org/">Register a network</a>
+    </article>
+  </div>
+</section>
+
+<section class="apps" id="apps">
+  <div class="top">
+    <h2>The app library</h2>
+    <p>Three kinds of apps, depending on whose data they work with. Open a kind to see its apps.</p>
+    <form id="filters" role="search">
+      <label>Search <input id="app-search" type="search" placeholder="booking, machines, events" autocomplete="off"></label>
+      <label>Made for <select id="app-for"><option value="">Everyone</option><option value="person">A person</option><option value="space">A space</option><option value="network">A network</option></select></label>
+      <label>Status <select id="app-status"><option value="">All</option><option value="live">Live</option><option value="testing">In testing</option><option value="progress">In progress</option><option value="planned">Planned</option><option value="idea">Idea</option></select></label>
+      <p id="count" aria-live="polite"></p>
+    </form>
+  </div>
+  <div id="kinds"></div>
+  <noscript><p class="top">The library needs JavaScript to show its list.</p></noscript>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Who owns our data?</summary><p>You do. Your file is in your pod or on your own website. The map keeps a copy of what you made public so that it can show it, and reads your file again regularly.</p></details>
+    <details><summary>What does it cost?</summary><p>Creating a pod and joining the map are free. A free pod holds up to 50 MB. If you need more, <a href="mailto:jason@vulca.eu?subject=A%20larger%20pod">write to us</a>.</p></details>
+    <details><summary>Do I need a pod to be on the map?</summary><p>No. You can publish the same file on your own website. A pod is simpler if you don’t want to host anything, and you need one for the other apps.</p></details>
+    <details><summary>My network already has a map. Why this one?</summary><p>Keep it. The idea is that both maps can read the same files, so your members don’t update two places. You can also save a view of our map and put it on your website.</p></details>
+    <details><summary>We already use Nextcloud, Dolibarr or Fabman.</summary><p>Keep those too. We don’t rebuild file storage, chat or bookkeeping. The library is for what links several places together, and connectors to Dolibarr, Fabman and Fab-Manager are planned.</p></details>
+    <details><summary>Can we leave?</summary><p>Yes, whenever you want. Take your file with you or delete it.</p></details>
+    <details><summary>My space is listed and I never asked.</summary><p>It comes from an existing public list, and its card says which one. Register it to take it over, or <a href="mailto:jason@vulca.eu?subject=My%20space%20on%20the%20map">write to us</a> to correct or remove it.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>Talk to us</h2>
+    <p>A question, a correction, or a need no app covers yet: write to Jason.</p>
+    <p><a class="btn" href="mailto:jason@vulca.eu?subject=Maps%20of%20Making">jason@vulca.eu</a></p>
+  </div>
+  <ul>
+    <li><a href="https://mapsofmaking.org/">The map</a></li>
+    <li><a href="https://home.mapsofmaking.org/">Home</a></li>
+    <li><a href="https://backoffice.mapsofmaking.org/">Back-Office</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="https://github.com/mapsofmaking">Code on GitHub</a></li>
+    <li><a href="https://solidproject.org/">About Solid</a></li>
+  </ul>
+  <p class="end">The goal of Maps of Making is to help people work together without limiting their freedom. Solid Forge makes the shared tools behind the apps, and will certify them.</p>
+</footer>
+<script src="map-data.js"></script>
+<script src="apps.js"></script>
+<script src="machine.js"></script>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -16,3 +16,7 @@ A static site: no build step, no tracking, nothing loaded from other sites. Open
 - Federation: one app reads many pods.
 
 "Live" means people can use it now. "In testing" means it is built and its code is public.
+
+## Draft
+
+`draft/` holds the next version for review, shown at `/draft/` next to the current page. It is complete on its own. To put it online, move its files to the root, then remove the "Draft for review" line and the `noindex` line from `index.html` and `team.html`. Its example of one machine used by many apps is in `draft/machine.js`.
