@@ -12,14 +12,6 @@
   const pod = (x, y) => `<g class="pod"><rect x="${x - 21}" y="${y - 24}" width="42" height="48" rx="3"/><circle cx="${x + 11}" cy="${y}" r="3.5"/><path d="M${x - 11} ${y - 12}h15M${x - 11} ${y - 5}h10"/></g>`;
   const line = (a, b, c, d) => `<path class="ln" d="M${a} ${b}L${c} ${d}"/>`;
 
-  // One file, many readers
-  const readers = [["The map", 42], ["Your network", 114], ["A shared calendar", 186], ["Your website", 258]];
-  $("flow").innerHTML =
-    readers.map(([, y]) => `<path class="ln" d="M184 150C214 150 206 ${y} 238 ${y}"/>`).join("") +
-    `<rect class="sh" x="8" y="66" width="176" height="180"/><rect class="file" x="2" y="58" width="176" height="180"/>` +
-    `<text class="hand" x="18" y="98">Your file</text><text x="18" y="130">Name and address</text><text x="18" y="156">Opening hours</text><text x="18" y="182">Machines</text><text x="18" y="208">Events</text>` +
-    readers.map(([n, y], i) => `<rect class="rd${i === 2 ? " soon" : ""}" x="238" y="${y - 25}" width="190" height="50"/><text class="b" x="252" y="${y + (i === 2 ? -2 : 6)}">${n}</text>` + (i === 2 ? `<text x="252" y="${y + 17}">planned</text>` : "")).join("");
-
   // The library
   const kinds = [
     { id: "edition", name: "Edition apps", text: "You edit what is in your own pod. Nobody else sees it unless you share it.",
@@ -33,7 +25,7 @@
   const who = { person: "a person", space: "a space", network: "a network" };
   const list = (a) => a.length < 3 ? a.join(" or ") : `${a.slice(0, -1).join(", ")} or ${a[a.length - 1]}`;
 
-  const row = (a) => `<li><h4>${esc(a.name)} <span class="tag ${a.status}">${status[a.status]}</span></h4><p>${esc(a.does)}</p>` +
+  const row = (a) => `<li><h3>${esc(a.name)} <span class="tag ${a.status}">${status[a.status]}</span></h3><p>${esc(a.does)}</p>` +
     `<p class="for">For ${list(a.for.map((w) => who[w]))}${a.link ? ` · <a href="${esc(a.link)}">${esc(a.linkText)}</a>` : ""}</p></li>`;
 
   const draw = () => {
@@ -41,12 +33,24 @@
     const hit = MOM_APPS.filter((a) => (!w || a.for.includes(w)) && (!s || a.status === s) &&
       q.split(/\s+/).every((t) => `${a.name} ${a.does} ${a.type}`.toLowerCase().includes(t)));
     $("count").textContent = hit.length === MOM_APPS.length ? `${hit.length} apps, ${hit.filter((a) => a.status === "live").length} of them live` : `${hit.length} of ${MOM_APPS.length} apps`;
+    const filtered = Boolean(q || w || s);
     $("kinds").innerHTML = kinds.map((k) => {
       const mine = hit.filter((a) => a.type === k.id);
-      return `<section class="kind ${k.id}" id="${k.id}"><div class="what"><div><svg viewBox="0 0 260 124" aria-hidden="true">${k.art}</svg><h3>${k.name}</h3><p>${k.text}</p></div></div>` +
-        (mine.length ? `<ul>${mine.map(row).join("")}</ul>` : `<p class="none">No ${k.name.toLowerCase()} match these filters.</p>`) + `</section>`;
+      const now = mine.filter((a) => a.status !== "planned" && a.status !== "idea"), later = mine.length - now.length;
+      const names = now.map((a) => esc(a.name)).join(", ");
+      const short = !mine.length ? "No match" : [names, later ? `${later} ${names ? "more " : ""}to come` : ""].filter(Boolean).join(", and ");
+      const isOpen = filtered ? mine.length > 0 : opened.has(k.id);
+      return `<details class="kind ${k.id}" id="${k.id}"${isOpen ? " open" : ""}><summary><svg viewBox="0 0 260 124" aria-hidden="true">${k.art}</svg>` +
+        `<span class="what"><strong>${k.name}</strong><span>${k.text}</span></span><span class="short"><b>${mine.length} ${mine.length === 1 ? "app" : "apps"}</b><span>${short}</span></span><i class="turn" aria-hidden="true"></i></summary>` +
+        (mine.length ? `<ul>${mine.map(row).join("")}</ul>` : `<p class="none">No ${k.name.toLowerCase()} match these filters.</p>`) + `</details>`;
     }).join("");
   };
+  // Remember which kinds the visitor opened, so that clearing a search brings them back.
+  const opened = new Set();
+  $("kinds").addEventListener("click", (e) => {
+    const d = e.target.closest("summary")?.parentElement;
+    if (d) d.open ? opened.delete(d.id) : opened.add(d.id);
+  });
   $("filters").addEventListener("submit", (e) => e.preventDefault());
   $("filters").addEventListener("input", draw);
   draw();
