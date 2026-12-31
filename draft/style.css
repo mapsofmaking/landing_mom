@@ -41,7 +41,7 @@ nav a{text-decoration:none;padding:9px 0;white-space:nowrap}nav a:hover{text-dec
 .key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;border:1.5px solid #fff}
 .key .r{background:var(--red)}.key .k{background:var(--ink)}
 
-.start{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
+.start{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
 .lead{background:var(--yellow);padding:clamp(40px,5vw,76px) clamp(24px,4vw,64px) clamp(40px,5vw,76px) var(--gut)}
 .lead h2{margin-bottom:16px}
 ol{margin:22px 0 26px;padding-left:1.4em}ol li{padding:5px 0 5px 4px}ol li::marker{font-weight:600}
