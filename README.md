@@ -5,6 +5,7 @@ A static site: no build step, no tracking, nothing loaded from other sites. Open
 
 - `apps.js`: the app library. Add, move or update an app here.
 - `index.html`: all other texts. `style.css`: the look, from the Maps of Making design system.
+- `machine.js`: the example of machine files used by many apps.
 - `site.js`: drawings, search and filters.
 - `map-data.js`: the map picture, made from mapsofmaking.org/data/spaces.geojson on 30 December 2026. It does not update itself.
 - `fonts/`: Caveat and Inter Tight, under their own licence (SIL Open Font License, files included).
@@ -19,4 +20,6 @@ A static site: no build step, no tracking, nothing loaded from other sites. Open
 
 ## Draft
 
-`draft/` holds the next version for review, shown at `/draft/` next to the current page. It is complete on its own. To put it online, move its files to the root, then remove the "Draft for review" line and the `noindex` line from `index.html` and `team.html`. Its example of one machine used by many apps is in `draft/machine.js`.
+`draft/team.html` is the team page, waiting for photos and a check of its texts. To put it online, move it to the root, take `../` out of its links, remove its "Draft for review" and `noindex` lines, and add a "Team" link to the menu and footer of `index.html`.
+
+`draft/index.html` only sends old draft links to the website.
