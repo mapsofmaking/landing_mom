@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Landing page for Maps of Making. An interactive example shows two machine files in a pod, linked in a graph to the ten apps that can use them. Below are ways to join, an accordion library of apps in three kinds, questions and a contact. Similar to a product home page with an app catalogue.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A map of fab labs, makerspaces and hackerspaces, and apps that share the same data. Document a machine once and use it everywhere.">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,10 +51,10 @@
   <div class="steps">
     <article>
       <h3>You join the map. We create a file.</h3>
-      <p>The file describes your space and belongs to you. Host it wherever you want, or host it with us: we then create your pod, a locker on the internet. We open it further down.</p>
+      <p>The file describes your space and belongs to you. Put it online wherever you want, or store it with us in a pod, your locker on the internet. We open it further down.</p>
       <div class="mini">
         <div class="sheet"><b>Your space</b><span>Name, address</span><span>Opening hours</span><span>Activities</span></div>
-        <div class="homes"><p>On your own website</p><p><i>or</i></p><p class="locker">With us, in your pod</p></div>
+        <div class="homes"><p>Online, at your own link</p><p><i>or</i></p><p class="locker">With us, in a pod</p></div>
       </div>
     </article>
     <article>
@@ -109,9 +109,9 @@
 <section class="faq" id="questions">
   <h2>Questions</h2>
   <div>
-    <details><summary>Who owns our data?</summary><p>You do. Your file is in your pod or on your own website. The map keeps a copy of what you made public so that it can show it, and reads your file again regularly.</p></details>
+    <details><summary>Who owns our data?</summary><p>You do. Your file stays where you chose to put it. The map keeps a copy of what you made public so that it can show it, and reads your file again regularly.</p></details>
     <details><summary>What does it cost?</summary><p>Creating a pod and joining the map are free. A free pod holds up to 50 MB. If you need more, <a href="mailto:jason@vulca.eu?subject=A%20larger%20pod">write to us</a>.</p></details>
-    <details><summary>Do I need a pod to be on the map?</summary><p>No. You can publish the same file on your own website. A pod is simpler if you don’t want to host anything, and you need one for the other apps.</p></details>
+    <details><summary>Where can I keep my file?</summary><p>You have three choices, and you can change later.</p><ul><li><b>Anywhere online.</b> Put the file at a public link and share that link with us, as hackerspaces do with SpaceAPI. This is enough to be on the map.</li><li><b>On your own Solid server.</b> You run the server, and your pod lives there.</li><li><b>With us, in a Solid pod.</b> We host it, so you have nothing to install.</li></ul><p>The other apps need a pod, on your server or on ours.</p></details>
     <details><summary>My network already has a map. Why this one?</summary><p>Keep it. The idea is that both maps can read the same files, so your members don’t update two places. You can also save a view of our map and put it on your website.</p></details>
     <details><summary>We already use Nextcloud, Dolibarr or Fabman.</summary><p>Keep those too. We don’t rebuild file storage, chat or bookkeeping. The library is for what links several places together, and connectors to Dolibarr, Fabman and Fab-Manager are planned.</p></details>
     <details><summary>Can we leave?</summary><p>Yes, whenever you want. Take your file with you or delete it.</p></details>
@@ -147,10 +147,10 @@
   </ul>
   <p class="end">The goal of Maps of Making is to help people work together without limiting their freedom. Solid Forge makes the shared tools behind the apps, and will certify them.</p>
 </footer>
-<script src="map-data.js?v=10"></script>
-<script src="apps.js?v=10"></script>
-<script src="machine.js?v=10"></script>
-<script src="site.js?v=10"></script>
+<script src="map-data.js?v=11"></script>
+<script src="apps.js?v=11"></script>
+<script src="machine.js?v=11"></script>
+<script src="site.js?v=11"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

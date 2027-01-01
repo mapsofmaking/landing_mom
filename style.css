@@ -65,6 +65,7 @@ input,select{font:16px "Inter Tight",sans-serif;height:46px;padding:0 12px;borde
 .live{background:var(--green);color:#fff;border-color:var(--green)}.testing{background:var(--ink);color:#fff}.progress{background:#fff}.planned{border-color:#8b8271}.idea{border-style:dashed;border-color:#8b8271}
 
 .faq{background:var(--paper-2);border-top:1.5px solid var(--ink);padding:clamp(48px,6vw,84px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px clamp(28px,5vw,72px)}
+.faq details ul{margin:0 0 12px;padding-left:22px;max-width:68ch;line-height:1.5}.faq details li{margin:6px 0}
 details{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;font-size:19px;padding:15px 0}
 details p{margin:0 0 18px}
 
